@@ -3,3 +3,12 @@
 <h1>{{ title }}</h1>
 
 <button [disabled]="isDisabled" (click)="onClick()">Toggle</button>
+
+<h1>{{ count() }}</h1>
+
+<div class="counter-buttons">
+  <button (click)="increaseCounter()">+</button>
+  <button (click)="decreaseCounter()">-</button>
+</div>
+
+<button (click)="resetCounter()">Reset</button>

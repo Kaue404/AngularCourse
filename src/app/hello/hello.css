@@ -11,3 +11,7 @@ button {
 button:disabled {
   @apply cursor-not-allowed opacity-50;
 }
+
+.counter-buttons {
+  @apply flex gap-2 my-2;
+}
