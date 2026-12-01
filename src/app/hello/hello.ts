@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -18,15 +18,26 @@ export class Hello {
 
   protected count = signal(0);
 
-  increaseCounter() {
+  protected doubleCount = computed(() => this.count() * 2);
+
+  private readonly countLog = effect(() => {
+    console.log('Count value changed:', this.count());
+  });
+
+  // getDoubleCount() {
+  //   console.log('Calculating double count...');
+  //   return this.count() * 2;
+  // }
+
+  protected increaseCounter() {
     this.count.update((value) => value + 1);
   }
 
-  decreaseCounter() {
+  protected decreaseCounter() {
     this.count.update((value) => value - 1);
   }
 
-  resetCounter() {
+  protected resetCounter() {
     this.count.set(0);
   }
 }
