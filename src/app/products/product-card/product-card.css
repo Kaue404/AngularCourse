@@ -2,8 +2,46 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  gap: 0.5rem;
+
+  mat-card-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
 }
 
 mat-card-content {
   display: flex;
+}
+
+.sale-badge {
+  max-width: fit-content;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 1000px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--mat-sys-on-primary);
+  background: var(--mat-sys-primary);
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 0 0.75rem;
+
+  .current-price {
+    font-weight: bold;
+    color: var(--mat-sys-primary);
+  }
+
+  .original-price {
+    color: var(--mat-sys-on-surface-variant);
+    text-decoration: line-through;
+  }
 }

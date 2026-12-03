@@ -1,20 +1,27 @@
 <mat-card class="product-card">
   <mat-card-header>
-    <mat-card-title>Product Name</mat-card-title>
-    <mat-card-subtitle>Category</mat-card-subtitle>
+    <mat-card-title>{{ product().name }}</mat-card-title>
   </mat-card-header>
 
-  <img mat-card-image src="https://via.placeholder.com/150" alt="Product Image" />
-
   <mat-card-content>
-    <p>
-      This is a brief description of the product. It highlights key features and benefits to entice
-      customers to make a purchase.
-    </p>
+    <p>{{ product().description }}</p>
+
+    @if (product().originalPrice) {
+      <span class="sale-badge">On Sale!</span>
+
+      <p class="price-row">
+        <span class="current-price">{{ product().price }}</span>
+        <span class="original-price">{{ product().originalPrice }}</span>
+      </p>
+    } @else {
+      <p class="price-row">
+        <span class="current-price">{{ product().price }}</span>
+      </p>
+    }
   </mat-card-content>
 
   <mat-card-actions>
-    <button mat-button color="primary">Add to Cart</button>
+    <button mat-button color="primary">{{ addButtonLabel() }}</button>
     <button mat-button color="accent">View Details</button>
   </mat-card-actions>
 </mat-card>
